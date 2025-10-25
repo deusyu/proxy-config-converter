@@ -1,0 +1,60 @@
+# Claude 专用节点配置示例
+#
+# 首次使用步骤：
+# 1. 复制此文件为 claude_config.yaml
+#    cp claude_config.yaml.example claude_config.yaml
+# 2. 修改为你的真实节点信息
+# 3. 运行转换器
+
+nodes:
+  # 示例 1: Shadowsocks 基础配置
+  - name: '🇺🇸 US Node 1'
+    type: ss
+    server: your-server-1.example.com
+    port: 8388
+    cipher: aes-256-gcm
+    password: your_password_here
+    udp: false
+
+  # 示例 2: Shadowsocks + shadow-tls 配置
+  - name: '🇺🇸 US Node 2'
+    type: ss
+    server: your-server-2.example.com
+    port: 443
+    cipher: aes-256-gcm
+    password: your_ss_password_here
+    udp: false
+    plugin: shadow-tls
+    plugin-opts:
+      host: cloud.tencent.com
+      version: 3
+      password: "your_shadow_tls_password_here"
+
+  # 示例 3: 另一个 Shadowsocks 节点
+  - name: '🇪🇺 EU Node'
+    type: ss
+    server: your-server-3.example.com
+    port: 8388
+    cipher: aes-256-gcm
+    password: your_password_here
+    udp: false
+
+# Claude 规则（域名列表）
+# 这些域名的流量会走 Claude 策略组
+rules:
+  - api.anthropic.com
+  - anthropic.com
+  - claude.ai
+  - claudeusercontent.com
+  - segment.io
+  - segment.com
+
+# Claude 策略组配置
+proxy_group:
+  name: Claude
+  type: select
+  # 兜底选项：如果 Claude 节点不可用，可以回退到这些选项
+  # 注意：Surge 使用 Direct，Clash 使用 DIRECT
+  fallback_proxies:
+    - Proxy      # 使用订阅中的 Proxy 策略组
+    - Direct     # 直连

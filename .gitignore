@@ -1,0 +1,33 @@
+# 用户配置文件（包含敏感信息）
+claude_config.yaml
+
+# 订阅文件
+*.yaml
+*.yml
+*.conf
+!claude_config.yaml.example
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# 文档草稿
+proxy-config-converter.md
